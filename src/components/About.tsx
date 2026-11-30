@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import aboutPhoto from "@/assets/about-photo.png";
+import cvAsset from "@/assets/mohd-sohel-ansari-cv.pdf.asset.json";
 
 const details = [
   { label: "Name", value: "Mohd Sohel Ansari" },
@@ -65,8 +66,8 @@ const About = () => {
             </div>
 
             <a
-              href="/resume.pdf"
-              download
+              href={cvAsset.url}
+              download={cvAsset.original_filename}
               className="inline-block w-fit px-8 py-3 bg-primary text-primary-foreground font-semibold text-sm uppercase tracking-wider rounded-full hover:opacity-90 transition-opacity"
             >
               Download CV
