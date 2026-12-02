@@ -13,7 +13,7 @@ const details = [
 
 const About = () => {
   return (
-    <section id="about" className="section-padding bg-card/40">
+    <section id="about" className="section-padding scroll-mt-16 md:scroll-mt-20 overflow-x-clip bg-card/40">
       <div className="container mx-auto max-w-6xl">
         <div className="grid md:grid-cols-2 gap-0 items-stretch">
           {/* Photo - no circle, edge-to-edge like reference */}
@@ -39,7 +39,7 @@ const About = () => {
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="flex flex-col justify-center py-12 px-8 md:px-12"
+            className="min-w-0 flex flex-col justify-center py-10 px-4 sm:px-8 md:py-12 md:px-12"
           >
             <h2 className="text-3xl md:text-4xl font-extrabold mb-1">About Me</h2>
             <p className="text-4xl md:text-6xl font-extrabold text-muted-foreground/15 -mt-6 md:-mt-8 mb-4 select-none">
@@ -53,14 +53,14 @@ const About = () => {
 
             <div className="space-y-4 mb-8">
               {details.map((d) => (
-                <div key={d.label} className="flex gap-6">
+                <div key={d.label} className="grid min-w-0 grid-cols-[7.5rem_minmax(0,1fr)] items-start gap-x-3 sm:flex sm:gap-6">
                   <span className="font-bold text-sm min-w-[120px]">{d.label}:</span>
-                  <span className="text-muted-foreground text-sm">{d.value}</span>
+                  <span className="min-w-0 break-words text-muted-foreground text-sm">{d.value}</span>
                 </div>
               ))}
             </div>
 
-            <div className="flex items-center gap-6 mb-8">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mb-8">
               <span className="text-primary text-3xl font-bold">120</span>
               <span className="text-foreground font-semibold">Project complete</span>
             </div>

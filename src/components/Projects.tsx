@@ -63,7 +63,7 @@ const Projects = () => {
   };
 
   return (
-    <section id="projects" className="section-padding bg-card/40">
+    <section id="projects" className="section-padding scroll-mt-16 md:scroll-mt-20 bg-card/40">
       <div className="container mx-auto max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -96,18 +96,20 @@ const Projects = () => {
                 />
               </div>
 
-              <div className="absolute inset-0 bg-primary/90 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-6">
+              <div className="absolute inset-0 hidden bg-primary/90 flex-col items-center justify-center opacity-0 transition-opacity duration-300 p-6 md:flex md:group-hover:opacity-100">
                 <h3 className="text-primary-foreground font-bold text-center mb-3">{project.title}</h3>
                 <p className="text-primary-foreground/80 text-xs text-center mb-4">{project.description}</p>
                 <div className="flex gap-3">
                   {project.github_url && (
                     <a href={project.github_url} target="_blank" rel="noopener noreferrer"
+                      aria-label={`View ${project.title} on GitHub`}
                       className="p-2 bg-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/30 transition-colors">
                       <FiGithub size={16} />
                     </a>
                   )}
                   {project.live_url && project.live_url !== "#" && (
                     <a href={project.live_url} target="_blank" rel="noopener noreferrer"
+                      aria-label={`Open ${project.title} live demo`}
                       className="p-2 bg-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/30 transition-colors">
                       <FiExternalLink size={16} />
                     </a>
@@ -118,6 +120,32 @@ const Projects = () => {
               <div className="p-4">
                 <h3 className="text-sm font-semibold mb-1">{project.title}</h3>
                 <p className="text-xs text-muted-foreground">{project.tech.join(", ")}</p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {project.github_url && (
+                    <a
+                      href={project.github_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`View ${project.title} on GitHub`}
+                      className="inline-flex min-h-10 items-center gap-2 border border-border bg-background px-3 text-xs font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
+                    >
+                      <FiGithub size={16} />
+                      GitHub
+                    </a>
+                  )}
+                  {project.live_url && project.live_url !== "#" && (
+                    <a
+                      href={project.live_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open ${project.title} live demo`}
+                      className="inline-flex min-h-10 items-center gap-2 border border-border bg-background px-3 text-xs font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
+                    >
+                      <FiExternalLink size={16} />
+                      Live demo
+                    </a>
+                  )}
+                </div>
               </div>
             </motion.div>
           ))}

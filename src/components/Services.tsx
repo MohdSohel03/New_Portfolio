@@ -12,7 +12,7 @@ const services = [
 
 const Services = () => {
   return (
-    <section id="services" className="section-padding bg-card/40">
+    <section id="services" className="section-padding scroll-mt-16 md:scroll-mt-20 bg-card/40">
       <div className="container mx-auto max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 30 }}

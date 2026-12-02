@@ -8,7 +8,7 @@ const Hero = () => {
   };
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center section-padding overflow-hidden">
+    <section id="home" className="relative min-h-screen flex items-center section-padding overflow-hidden scroll-mt-16 md:scroll-mt-20">
       <div className="container mx-auto grid md:grid-cols-2 gap-12 items-center">
         {/* Text */}
         <motion.div

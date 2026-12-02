@@ -69,7 +69,7 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="section-padding">
+    <section id="contact" className="section-padding scroll-mt-16 md:scroll-mt-20">
       <div className="container mx-auto max-w-6xl">
         {/* Header with watermark */}
         <motion.div
@@ -107,7 +107,7 @@ const Contact = () => {
                 <item.icon className="text-primary" size={28} />
               </div>
               <h3 className="font-bold text-xs uppercase tracking-wider mb-2">{item.title}</h3>
-              <p className="text-muted-foreground text-sm">{item.text}</p>
+              <p className="break-words text-muted-foreground text-sm">{item.text}</p>
             </motion.div>
           ))}
         </motion.div>
@@ -129,7 +129,7 @@ const Contact = () => {
           </div>
 
           {/* Right - Form */}
-          <div className="bg-secondary p-8 md:p-12 flex flex-col justify-center">
+          <div className="bg-secondary p-5 sm:p-8 md:p-12 flex flex-col justify-center">
             <h3 className="text-2xl font-bold text-foreground mb-6">Contact Me</h3>
             <form onSubmit={handleSubmit} className="space-y-5">
               <input

@@ -17,7 +17,7 @@ const Freelance = () => {
     <section className="relative">
       {/* Stats Row */}
       <div className="bg-background py-12">
-        <div className="container mx-auto max-w-6xl">
+        <div className="container mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {stats.map((stat, i) => (
               <motion.div
@@ -26,7 +26,7 @@ const Freelance = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="bg-secondary/60 border border-border p-8 text-center"
+                className="bg-secondary/60 border border-border p-5 text-center sm:p-8"
               >
                 <span className="block text-3xl md:text-4xl font-bold text-primary mb-2">
                   {stat.number}
